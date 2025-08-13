@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قالب Notion لإدارة المشاريع والعمل الحر</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #F7FAFC;
+            color: #2D3748;
+            line-height: 1.6;
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, #3182CE, #4A5568);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border: 1px solid #E2E8F0;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-icon {
+            font-size: 2em;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .card h3 {
+            color: #2D3748;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .card p {
+            color: #4A5568;
+            font-size: 0.95em;
+        }
+        
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid #3182CE;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #3182CE;
+            display: block;
+        }
+        
+        .stat-label {
+            color: #4A5568;
+            font-size: 0.9em;
+        }
+        
+        .section {
+            background: white;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-header {
+            background: #3182CE;
+            color: white;
+            padding: 20px;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+        
+        .section-content {
+            padding: 25px;
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .table th,
+        .table td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        
+        .table th {
+            background-color: #F7FAFC;
+            font-weight: bold;
+            color: #2D3748;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #E2E8F0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: #38A169;
+            transition: width 0.3s ease;
+        }
+        
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .status-active {
+            background-color: #C6F6D5;
+            color: #22543D;
+        }
+        
+        .status-pending {
+            background-color: #FED7D7;
+            color: #742A2A;
+        }
+        
+        .status-completed {
+            background-color: #BEE3F8;
+            color: #2A4365;
+        }
+        
+        .priority-high {
+            color: #E53E3E;
+            font-weight: bold;
+        }
+        
+        .priority-medium {
+            color: #D69E2E;
+            font-weight: bold;
+        }
+        
+        .priority-low {
+            color: #38A169;
+            font-weight: bold;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #4A5568;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏠 مركز إدارة المشاريع والعمل الحر</h1>
+            <p>نظم مشاريعك، تتبع مهامك، حقق أهدافك</p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="quick-stats">
+            <div class="stat-card">
+                <span class="stat-number">0</span>
+                <span class="stat-label">المشاريع النشطة</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">0</span>
+                <span class="stat-label">المهام المعلقة</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">0%</span>
+                <span class="stat-label">الأهداف المحققة</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">0</span>
+                <span class="stat-label">المهام المستحقة اليوم</span>
+            </div>
+        </div>
+
+        <!-- Navigation Cards -->
+        <div class="dashboard">
+            <div class="card">
+                <span class="card-icon">📋</span>
+                <h3>إدارة المشاريع</h3>
+                <p>تتبع جميع مشاريعك الشخصية ومشاريع العمل الحر في مكان واحد</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">✅</span>
+                <h3>إدارة المهام</h3>
+                <p>نظم مهامك وتتبع تقدمها لضمان إنجاز مشاريعك في الوقت المحدد</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">📅</span>
+                <h3>جدول المهام الأسبوعي</h3>
+                <p>خطط أسبوعك وتتبع مهامك اليومية بطريقة بصرية وفعالة</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🎯</span>
+                <h3>لوحة تتبع الأهداف</h3>
+                <p>حدد أهدافك وتتبع تقدمك نحو تحقيقها بطريقة منظمة ومحفزة</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">📊</span>
+                <h3>لوحة الإحصائيات</h3>
+                <p>تحليل شامل لأدائك وتقدمك في المشاريع والمهام والأهداف</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">📚</span>
+                <h3>الموارد والمراجع</h3>
+                <p>مكتبتك الشخصية لجميع الموارد والأدوات والمراجع المفيدة</p>
+            </div>
+        </div>
+
+        <!-- Projects Section -->
+        <div class="section">
+            <div class="section-header">
+                📋 إدارة المشاريع
+            </div>
+            <div class="section-content">
+                <p>تتبع جميع مشاريعك الشخصية ومشاريع العمل الحر في مكان واحد</p>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>اسم المشروع</th>
+                            <th>العميل</th>
+                            <th>الحالة</th>
+                            <th>الأولوية</th>
+                            <th>تاريخ التسليم</th>
+                            <th>نسبة الإنجاز</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>مشروع تجريبي</td>
+                            <td>عميل تجريبي</td>
+                            <td><span class="status-badge status-active">قيد التنفيذ</span></td>
+                            <td><span class="priority-high">عالية</span></td>
+                            <td>2024-03-01</td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                0%
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tasks Section -->
+        <div class="section">
+            <div class="section-header">
+                ✅ إدارة المهام
+            </div>
+            <div class="section-content">
+                <p>نظم مهامك وتتبع تقدمها لضمان إنجاز مشاريعك في الوقت المحدد</p>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>اسم المهمة</th>
+                            <th>المشروع المرتبط</th>
+                            <th>الحالة</th>
+                            <th>تاريخ الاستحقاق</th>
+                            <th>الوقت المقدر</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>مهمة تجريبية</td>
+                            <td>مشروع تجريبي</td>
+                            <td><span class="status-badge status-pending">لم تبدأ</span></td>
+                            <td>2024-02-15</td>
+                            <td>4 ساعات</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Goals Section -->
+        <div class="section">
+            <div class="section-header">
+                🎯 لوحة تتبع الأهداف
+            </div>
+            <div class="section-content">
+                <p>حدد أهدافك وتتبع تقدمك نحو تحقيقها بطريقة منظمة ومحفزة</p>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>الهدف</th>
+                            <th>النوع</th>
+                            <th>تاريخ الانتهاء</th>
+                            <th>التقدم</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>هدف تجريبي</td>
+                            <td>شهري</td>
+                            <td>2024-02-29</td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                0%
+                            </td>
+                            <td><span class="status-badge status-pending">لم تبدأ</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Resources Section -->
+        <div class="section">
+            <div class="section-header">
+                📚 الموارد والمراجع
+            </div>
+            <div class="section-content">
+                <p>مكتبتك الشخصية لجميع الموارد والأدوات والمراجع المفيدة</p>
+                <h4>🔗 الروابط المفيدة</h4>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>الاسم</th>
+                            <th>الرابط</th>
+                            <th>الوصف</th>
+                            <th>التقييم</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Notion</td>
+                            <td><a href="https://notion.so" target="_blank">https://notion.so</a></td>
+                            <td>منصة إدارة المشاريع</td>
+                            <td>⭐⭐⭐⭐⭐</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Statistics Section -->
+        <div class="section">
+            <div class="section-header">
+                📊 لوحة الإحصائيات
+            </div>
+            <div class="section-content">
+                <p>تحليل شامل لأدائك وتقدمك في المشاريع والمهام والأهداف</p>
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <span class="stat-number">0</span>
+                        <span class="stat-label">المشاريع المكتملة</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">0</span>
+                        <span class="stat-label">المهام المنجزة</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">0%</span>
+                        <span class="stat-label">معدل الإنتاجية</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">0</span>
+                        <span class="stat-label">الأهداف المحققة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>تم إنشاء هذا القالب بواسطة Manus AI - فبراير 2024</p>
+            <p>للاستخدام مع منصة Notion لإدارة المشاريع والعمل الحر</p>
+        </div>
+    </div>
+</body>
+</html>
+
